@@ -51,12 +51,15 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Project directory: `F:\fno\project\StrikePulse`.
 - Requirements imported and exact duplicate downloads excluded from the project. Four distinct source artifacts retained.
 - Java 21+ selected by the owner; React optional.
-- Repository structure now includes tracked `backend/`, `frontend/`, `docs/` and `infra/` directories and `.gitignore`. Application scaffolding, database and integration are pending.
+- Repository structure includes tracked `backend/`, `frontend/`, `docs/` and `infra/` directories and `.gitignore`. Backend bootstrapped with Java 21, Spring Boot 3.5.16 and Maven. Database and broker integration are pending.
+- Local JDK: Temurin 21.0.13.1 under `%LOCALAPPDATA%\StrikePulse\jdk\jdk-21.0.13.1+2`. Existing default Java remains 17; select Java 21 in the terminal as documented in `backend/README.md` before running Maven.
+- Run the backend from `backend/` with `mvn spring-boot:run`. Default health URL: `http://localhost:8080/actuator/health`.
 - Current sprint: S01.
-- Completed stories: 2/100.
+- Completed stories: 3/100.
   - TRD-001 — Define product scope (commit `51c58a2`). README scope review, acceptance and negative checks passed.
   - TRD-002 — Initialize Git repository (commit `7a55a86`). Clean clone verified, and 12 ignored and 6 trackable path checks passed.
-- Next planned story: TRD-003 — Bootstrap Spring Boot API.
+  - TRD-003 — Bootstrap Spring Boot API (commit `a7da052`). `mvn clean verify`: 2 tests passed. Executable JAR returned health UP and rejected invalid port with exit code 1.
+- Next planned story: TRD-004 — Separate configurations and secrets.
 - Blockers: none recorded.
 
 ## Git workflow

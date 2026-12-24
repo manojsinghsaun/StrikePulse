@@ -73,7 +73,9 @@
 
 **Negative test:** Startup fails visibly when required config is invalid.
 
-**Priority:** P0  |  **Estimate:** S  |  **Depends on:** TRD-002  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** S  |  **Depends on:** TRD-002  |  **Status:** Done
+
+**Evidence:** Implemented with Java 21 per owner decision. `mvn clean verify`: 2 tests passed. Packaged JAR returned health UP and rejected an invalid port with exit code 1. Commit `a7da052`.
 
 **Commit template:** `feat(TRD-003): bootstrap spring boot api`
 
