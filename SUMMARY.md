@@ -5,8 +5,8 @@
 - **Frontend:** React, if needed
 - **Database:** Native MySQL Community Server 8.0.33 (local service running on port 3306, required in every profile; health exposes DB status)
 - **Runtime:** Local Windows application and native MySQL service; no Docker or cloud deployment.
-- **Status:** S01 in progress (7/100 stories complete).
-- **Next story:** TRD-008 — Build developer test fixtures.
+- **Status:** S01 in progress (8/100 stories complete).
+- **Next story:** TRD-009 — Create CI quality checks.
 
 ## Completed stories
 
@@ -19,3 +19,4 @@
 | TRD-005 | Set up native MySQL and Flyway migrations; DB health in all profiles | Done | `c418f4a`, `41aebac` |
 | TRD-006 | Establish market domain model aligned with Zerodha Kite | Done | `31f2d0c` |
 | TRD-007 | Introduce request correlation and structured logs | Done | `92dd3f3` |
+| TRD-008 | Build developer test fixtures | Done | `9789e3e` |

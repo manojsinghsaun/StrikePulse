@@ -163,7 +163,9 @@
 
 **Negative test:** Faulty fixtures fail schema validation.
 
-**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-006  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-006  |  **Status:** Done
+
+**Evidence:** Nine isolated fixture tests passed without Kite or database credentials; full verification passed 27 tests. JSON schema rejected invalid data; expected candles, OI and gap semantics verified. Fixtures excluded from application JAR. Commit `9789e3e`.
 
 **Commit template:** `feat(TRD-008): build developer test fixtures`
 
