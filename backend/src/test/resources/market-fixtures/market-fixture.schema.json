@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StrikePulse synthetic market fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "scenario", "referenceLevel", "previousClose", "instruments", "ticks", "candles", "oiSnapshots"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "scenario": {"enum": ["NORMAL_TRADING", "BREAKOUT", "OPENING_GAP"]},
+    "referenceLevel": {"$ref": "#/definitions/nullablePrice"},
+    "previousClose": {"$ref": "#/definitions/nullablePrice"},
+    "instruments": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/instrument"}},
+    "ticks": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/tick"}},
+    "candles": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/candle"}},
+    "oiSnapshots": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/snapshot"}}
+  },
+  "definitions": {
+    "eventId": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"},
+    "token": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+    "price": {"type": "number", "minimum": 0},
+    "nullablePrice": {"anyOf": [{"$ref": "#/definitions/price"}, {"type": "null"}]},
+    "quantity": {"type": ["integer", "null"], "minimum": 0, "maximum": 9223372036854775807},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "nullableTimestamp": {"anyOf": [{"$ref": "#/definitions/timestamp"}, {"type": "null"}]},
+    "instrument": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "instrumentToken", "exchangeToken", "tradingSymbol", "underlying"],
+      "properties": {
+        "kind": {"enum": ["INDEX", "OPTION"]},
+        "instrumentToken": {"$ref": "#/definitions/token"},
+        "exchangeToken": {"type": "string", "minLength": 1},
+        "tradingSymbol": {"type": "string", "minLength": 1},
+        "underlying": {"enum": ["NIFTY_50", "BANK_NIFTY"]},
+        "expiry": {"type": "string", "format": "date"},
+        "strike": {"type": "number", "exclusiveMinimum": 0},
+        "optionType": {"enum": ["CE", "PE"]},
+        "lotSize": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "tickSize": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "if": {"properties": {"kind": {"const": "OPTION"}}},
+      "then": {"required": ["expiry", "strike", "optionType", "lotSize", "tickSize"]},
+      "else": {"not": {"anyOf": [{"required": ["expiry"]}, {"required": ["strike"]}, {"required": ["optionType"]}, {"required": ["lotSize"]}, {"required": ["tickSize"]}]}}
+    },
+    "tick": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eventId", "ingestSequence", "instrumentToken", "quoteMode", "exchangeTimestamp", "lastTradeTimestamp", "receivedAt", "lastPrice", "lastTradedQuantityUnits", "dayVolumeUnits", "openInterestUnits"],
+      "properties": {
+        "eventId": {"$ref": "#/definitions/eventId"},
+        "ingestSequence": {"type": "integer", "minimum": 0},
+        "instrumentToken": {"$ref": "#/definitions/token"},
+        "quoteMode": {"enum": ["LTP", "QUOTE", "FULL"]},
+        "exchangeTimestamp": {"$ref": "#/definitions/nullableTimestamp"},
+        "lastTradeTimestamp": {"$ref": "#/definitions/nullableTimestamp"},
+        "receivedAt": {"$ref": "#/definitions/timestamp"},
+        "lastPrice": {"$ref": "#/definitions/price"},
+        "lastTradedQuantityUnits": {"$ref": "#/definitions/quantity"},
+        "dayVolumeUnits": {"$ref": "#/definitions/quantity"},
+        "openInterestUnits": {"$ref": "#/definitions/quantity"}
+      }
+    },
+    "candle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eventId", "instrumentToken", "interval", "startTime", "endTime", "open", "high", "low", "close", "volumeUnits", "closed"],
+      "properties": {
+        "eventId": {"$ref": "#/definitions/eventId"},
+        "instrumentToken": {"$ref": "#/definitions/token"},
+        "interval": {"enum": ["ONE_MINUTE", "FIVE_MINUTES", "FIFTEEN_MINUTES"]},
+        "startTime": {"$ref": "#/definitions/timestamp"},
+        "endTime": {"$ref": "#/definitions/timestamp"},
+        "open": {"$ref": "#/definitions/price"},
+        "high": {"$ref": "#/definitions/price"},
+        "low": {"$ref": "#/definitions/price"},
+        "close": {"$ref": "#/definitions/price"},
+        "volumeUnits": {"$ref": "#/definitions/quantity"},
+        "closed": {"type": "boolean"}
+      }
+    },
+    "snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eventId", "instrumentToken", "sampledAt", "exchangeTimestamp", "receivedAt", "lastPrice", "dayVolumeUnits", "openInterestUnits", "dataQuality"],
+      "properties": {
+        "eventId": {"$ref": "#/definitions/eventId"},
+        "instrumentToken": {"$ref": "#/definitions/token"},
+        "sampledAt": {"$ref": "#/definitions/timestamp"},
+        "exchangeTimestamp": {"$ref": "#/definitions/nullableTimestamp"},
+        "receivedAt": {"$ref": "#/definitions/nullableTimestamp"},
+        "lastPrice": {"$ref": "#/definitions/nullablePrice"},
+        "dayVolumeUnits": {"$ref": "#/definitions/quantity"},
+        "openInterestUnits": {"$ref": "#/definitions/quantity"},
+        "dataQuality": {"enum": ["VALID", "STALE", "MISSING"]}
+      }
+    }
+  }
+}

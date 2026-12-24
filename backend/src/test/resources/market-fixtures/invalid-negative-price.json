@@ -1,0 +1,19 @@
+{
+  "name": "invalid-negative-price",
+  "scenario": "NORMAL_TRADING",
+  "referenceLevel": null,
+  "previousClose": 26000,
+  "instruments": [
+    {"kind":"INDEX","instrumentToken":999001,"exchangeToken":"999011","tradingSymbol":"TEST INVALID INDEX","underlying":"NIFTY_50"},
+    {"kind":"OPTION","instrumentToken":999002,"exchangeToken":"999012","tradingSymbol":"TEST INVALID CE","underlying":"NIFTY_50","expiry":"2026-12-24","strike":26000,"optionType":"CE","lotSize":50,"tickSize":0.05}
+  ],
+  "ticks": [
+    {"eventId":"00000000-0000-4000-8000-000000999001","ingestSequence":1,"instrumentToken":999001,"quoteMode":"FULL","exchangeTimestamp":"2026-12-23T03:45:00Z","lastTradeTimestamp":null,"receivedAt":"2026-12-23T03:45:00.100Z","lastPrice":-1,"lastTradedQuantityUnits":null,"dayVolumeUnits":null,"openInterestUnits":null}
+  ],
+  "candles": [
+    {"eventId":"00000000-0000-4000-8000-000000999002","instrumentToken":999001,"interval":"FIVE_MINUTES","startTime":"2026-12-23T03:45:00Z","endTime":"2026-12-23T03:50:00Z","open":26000,"high":26005,"low":25995,"close":26000,"volumeUnits":null,"closed":true}
+  ],
+  "oiSnapshots": [
+    {"eventId":"00000000-0000-4000-8000-000000999003","instrumentToken":999002,"sampledAt":"2026-12-23T03:50:00Z","exchangeTimestamp":"2026-12-23T03:49:59Z","receivedAt":"2026-12-23T03:49:59.200Z","lastPrice":100,"dayVolumeUnits":500,"openInterestUnits":1000,"dataQuality":"VALID"}
+  ]
+}
