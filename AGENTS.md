@@ -55,16 +55,19 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Repository structure includes tracked `backend/`, `frontend/`, `docs/` and `infra/` directories and `.gitignore`. Backend bootstrapped with Java 21, Spring Boot 3.5.16 and Maven. Native MySQL and Flyway are configured; broker integration is pending.
 - Local JDK: Temurin 21.0.13.1 under `%LOCALAPPDATA%\StrikePulse\jdk\jdk-21.0.13.1+2`. Existing default Java remains 17; select Java 21 in the terminal as documented in `backend/README.md` before running Maven.
 - Existing MySQL Community Server 8.0.33 and MySQL Workbench are installed. `MySQL80` runs with automatic startup on `127.0.0.1:3306`. The `strikepulse` schema and `strikepulse_app` account are provisioned. JDBC URL: `jdbc:mysql://127.0.0.1:3306/strikepulse?sslMode=REQUIRED`. Load the application credentials with `& .\infra\Use-LocalDatabase.ps1` from the project root. The password is stored in a current-user encrypted credential file outside Git at `%LOCALAPPDATA%\StrikePulse\mysql\native-app.credential.xml`. The root password was used only for one-time provisioning and is not saved in project files. Flyway V1 is applied and validated.
-- Run the backend from `backend/` with `mvn spring-boot:run`. Default health URL: `http://localhost:8080/actuator/health`.
-- Profiles: `dev` is default, `test` requires no credentials, and `paper` requires environment variables `KITE_API_KEY` and `KITE_API_SECRET`. `OPENAI_API_KEY` is optional until AI integration. Credentials are redacted in string representations and sensitive Actuator endpoints are disabled. Profile instructions are in `backend/README.md`.
+- Run the backend from `backend/` with `mvn spring-boot:run` after loading credentials (`& ..\infra\Use-LocalDatabase.ps1`). Default health URL: `http://localhost:8080/actuator/health`. All profiles require native MySQL, run Flyway on startup, and expose `components.db.status` with sensitive connection details hidden. `mvn verify` also requires database credentials for integration tests.
+- Profiles: `dev` is default; `test` uses an ephemeral HTTP port, and `paper` additionally requires environment variables `KITE_API_KEY` and `KITE_API_SECRET`. `OPENAI_API_KEY` is optional until AI integration. Credentials are redacted in string representations and sensitive Actuator endpoints are disabled. Profile instructions are in `backend/README.md`.
+- Market domain types in `com.strikepulse.domain.market` use immutable records, explicit INR/index-point prices, separate exchange and receipt times, instrument identity derived from the Kite catalog, nullable unavailable fields, and event IDs for traceability. See `docs/market-domain.md` for the official Kite field mapping.
 - Current sprint: S01.
-- Completed stories: 5/100.
+- Completed stories: 6/100.
   - TRD-001 — Define product scope (commit `51c58a2`). README scope review, acceptance and negative checks passed.
   - TRD-002 — Initialize Git repository (commit `7a55a86`). Clean clone verified, and 12 ignored and 6 trackable path checks passed.
   - TRD-003 — Bootstrap Spring Boot API (commit `a7da052`). `mvn clean verify`: 2 tests passed. Executable JAR returned health UP and rejected invalid port with exit code 1.
   - TRD-004 — Separate configurations and secrets (commit `93f2014`). Seven automated tests passed. Packaged paper profile health UP with dummy credentials; missing credential exited 1 with no dummy values in logs.
   - TRD-005 — Set up native MySQL and Flyway (commit `c418f4a`). Seven automated tests passed. Isolated native MySQL migration, transaction rollback, shutdown/restart persistence and repeat migration passed. Actual native service schema/account provisioned, Flyway V1 validated and database-enabled backend health UP. No credential leaked in startup logs.
-- Next planned story: TRD-006 — Establish market domain model.
+    - Owner-directed follow-up (commit `41aebac`): require MySQL in every profile. `dev`, `test` and `paper` health each explicitly reported DB UP; missing DB credentials were rejected.
+  - TRD-006 — Establish market domain model (commit `31f2d0c`). Fifteen automated tests passed (eight new domain tests). Kite index and option structures, missing fields, separate times, price units, negative quantities and immutable signal evidence verified.
+- Next planned story: TRD-007 — Introduce request correlation.
 - Blockers: none recorded.
 
 ## Git workflow

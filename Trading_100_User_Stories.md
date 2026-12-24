@@ -111,7 +111,7 @@
 
 **Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Done
 
-**Evidence:** Seven automated tests passed. Isolated native MySQL 8.0.33 verification passed Flyway migration, transaction rollback, server restart persistence and repeat migration. Actual local service provisioned, migration V1 validated and Spring Boot database health UP. Commit `c418f4a`.
+**Evidence:** Isolated native MySQL 8.0.33 verification passed Flyway migration, transaction rollback, server restart persistence and repeat migration. Actual local service provisioned and migration V1 validated. All profiles require MySQL and explicitly reported DB UP; startup rejects missing database credentials. Commits `c418f4a` and `41aebac`.
 
 **Commit template:** `feat(TRD-005): set up native mysql`
 
@@ -127,7 +127,9 @@
 
 **Negative test:** Reject negative prices or nonsensical quantities.
 
-**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Done
+
+**Evidence:** Fifteen automated tests passed (eight new market-domain tests). Kite index and option field mapping documented, with separate timestamps, missing-field semantics and validation. Commit `31f2d0c`.
 
 **Commit template:** `feat(TRD-006): establish market domain model`
 
