@@ -37,7 +37,9 @@
 
 **Negative test:** Reject a proposed automated trade placement feature as out of scope.
 
-**Priority:** P0  |  **Estimate:** S  |  **Depends on:** None  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** S  |  **Depends on:** None  |  **Status:** Done
+
+**Evidence:** README.md scope review passed acceptance and negative checks. Commit `51c58a2`.
 
 **Commit template:** `feat(TRD-001): define product scope`
 

@@ -52,9 +52,10 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Requirements imported and exact duplicate downloads excluded from the project. Four distinct source artifacts retained.
 - Java 21+ selected by the owner; React optional.
 - Application implementation has not started. No application scaffolding, database, or integration has been initialized.
-- Current sprint: S01, pending owner direction.
-- Next planned story: TRD-001 — Define product scope.
-- Completed implementation stories: 0/100.
+- Current sprint: S01.
+- Completed stories: 1/100. TRD-001 — Define product scope (commit `51c58a2`). README scope review, acceptance and negative checks passed.
+- Next planned story: TRD-002 — Initialize Git repository and monorepo structure.
+- Blockers: none recorded.
 
 ## Git workflow
 
