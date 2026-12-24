@@ -25,6 +25,8 @@ AI overrides of risk checks, fabricated market observations, guaranteed profitab
 
 The planned architecture is a modular monolith using Java 21+, Spring Boot, MySQL Community Server and Zerodha Kite Connect APIs/WebSocket. React may be used for the dashboard if needed. The OpenAI API provides advisory explanations. JUnit, Mockito and integration tests will support verification.
 
+StrikePulse runs locally on the owner's Windows computer using the native MySQL Windows service. See [database setup](infra/README.md) and [backend startup](backend/README.md) for local configuration and launch instructions.
+
 ## Development
 
 Work takes place on `develop`. Verified changes are promoted to `master` when directed by the owner. See [AGENTS.md](AGENTS.md) for current context, the [requirements summary](NIFTY_BankNifty_Trading_Intelligence_Project_Summary.md) for the detailed baseline, and the [100-story backlog](Trading_100_User_Stories.md) for implementation criteria.

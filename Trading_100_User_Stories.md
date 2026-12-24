@@ -99,19 +99,21 @@
 
 ---
 
-### TRD-005 — Set up local PostgreSQL
+### TRD-005 — Set up native MySQL
 
-**Story:** As the trading-system owner, I want to provide containerized local DB and migration runner. so that market analysis and decisions are reliable and auditable.
+**Story:** As the trading-system owner, I want to connect the application to native local MySQL and a versioned migration runner so that market analysis and decisions are reliable and auditable.
 
-**Implementation:** Provide containerized local DB and migration runner.
+**Implementation:** Use the Windows MySQL service, provision a dedicated schema and account, and configure Spring Boot JDBC and Flyway.
 
-**Acceptance:** Single compose command starts DB and versioned migrations apply.
+**Acceptance:** The native MySQL service is reachable, the project schema authenticates, Flyway migrations apply, and the database-enabled backend starts.
 
 **Negative test:** Migration rollback/restart preserves stored rows.
 
-**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Done
 
-**Commit template:** `feat(TRD-005): set up local postgresql`
+**Evidence:** Seven automated tests passed. Isolated native MySQL 8.0.33 verification passed Flyway migration, transaction rollback, server restart persistence and repeat migration. Actual local service provisioned, migration V1 validated and Spring Boot database health UP. Commit `c418f4a`.
+
+**Commit template:** `feat(TRD-005): set up native mysql`
 
 ---
 
