@@ -3,10 +3,8 @@ package com.strikepulse.config;
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 @Configuration(proxyBeanMethods = false)
-@Profile("db")
 public class DatabaseConfiguration {
 
     @Bean(destroyMethod = "close")
@@ -25,7 +23,7 @@ public class DatabaseConfiguration {
     private static String requiredEnvironment(String name) {
         String value = System.getenv(name);
         if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Missing required environment variable " + name + " for db profile");
+            throw new IllegalStateException("Missing required database environment variable " + name);
         }
         return value;
     }

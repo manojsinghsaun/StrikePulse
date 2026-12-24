@@ -1,5 +1,6 @@
 package com.strikepulse;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
@@ -20,10 +21,13 @@ class StrikePulseApplicationTest {
 
     @Test
     void healthEndpointReportsUp() {
-        var response = restTemplate.getForEntity("/actuator/health", String.class);
+        var response = restTemplate.getForEntity("/actuator/health", JsonNode.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(response.getBody()).contains("\"status\":\"UP\"");
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().path("status").asText()).isEqualTo("UP");
+        assertThat(response.getBody().path("components").path("db").path("status").asText()).isEqualTo("UP");
+        assertThat(response.getBody().path("components").path("db").has("details")).isFalse();
     }
 
     @Test
