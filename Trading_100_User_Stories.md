@@ -55,7 +55,9 @@
 
 **Negative test:** Ensure secrets and generated build files cannot be committed.
 
-**Priority:** P0  |  **Estimate:** S  |  **Depends on:** TRD-001  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** S  |  **Depends on:** TRD-001  |  **Status:** Done
+
+**Evidence:** Clean clone and Git ignore tests passed (12 ignored, 6 trackable). Commit `7a55a86`.
 
 **Commit template:** `feat(TRD-002): initialize git repository`
 
