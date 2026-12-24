@@ -91,7 +91,9 @@
 
 **Negative test:** Missing credentials produce a clear error without leaking values.
 
-**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Not Started
+**Priority:** P0  |  **Estimate:** M  |  **Depends on:** TRD-003  |  **Status:** Done
+
+**Evidence:** Seven automated tests passed. Packaged paper profile health UP with dummy credentials, missing secret exit 1, and no dummy secrets in logs. Commit `93f2014`.
 
 **Commit template:** `feat(TRD-004): separate configurations and secrets`
 

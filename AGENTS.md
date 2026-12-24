@@ -54,12 +54,14 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Repository structure includes tracked `backend/`, `frontend/`, `docs/` and `infra/` directories and `.gitignore`. Backend bootstrapped with Java 21, Spring Boot 3.5.16 and Maven. Database and broker integration are pending.
 - Local JDK: Temurin 21.0.13.1 under `%LOCALAPPDATA%\StrikePulse\jdk\jdk-21.0.13.1+2`. Existing default Java remains 17; select Java 21 in the terminal as documented in `backend/README.md` before running Maven.
 - Run the backend from `backend/` with `mvn spring-boot:run`. Default health URL: `http://localhost:8080/actuator/health`.
+- Profiles: `dev` is default, `test` requires no credentials, and `paper` requires environment variables `KITE_API_KEY` and `KITE_API_SECRET`. `OPENAI_API_KEY` is optional until AI integration. Credentials are redacted in string representations and sensitive Actuator endpoints are disabled. Profile instructions are in `backend/README.md`.
 - Current sprint: S01.
-- Completed stories: 3/100.
+- Completed stories: 4/100.
   - TRD-001 — Define product scope (commit `51c58a2`). README scope review, acceptance and negative checks passed.
   - TRD-002 — Initialize Git repository (commit `7a55a86`). Clean clone verified, and 12 ignored and 6 trackable path checks passed.
   - TRD-003 — Bootstrap Spring Boot API (commit `a7da052`). `mvn clean verify`: 2 tests passed. Executable JAR returned health UP and rejected invalid port with exit code 1.
-- Next planned story: TRD-004 — Separate configurations and secrets.
+  - TRD-004 — Separate configurations and secrets (commit `93f2014`). Seven automated tests passed. Packaged paper profile health UP with dummy credentials; missing credential exited 1 with no dummy values in logs.
+- Next planned story: TRD-005 — Set up local PostgreSQL.
 - Blockers: none recorded.
 
 ## Git workflow
