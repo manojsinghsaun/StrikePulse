@@ -1,0 +1,8 @@
+CREATE TABLE application_metadata (
+    metadata_key VARCHAR(128) NOT NULL PRIMARY KEY,
+    metadata_value VARCHAR(512) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO application_metadata (metadata_key, metadata_value)
+VALUES ('application_name', 'StrikePulse');

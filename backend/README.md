@@ -42,3 +42,15 @@ mvn spring-boot:run
 ```
 
 Missing or blank Kite credentials cause startup to fail with the missing variable name. For normal local development, remove the profile override with `Remove-Item Env:SPRING_PROFILES_ACTIVE -ErrorAction SilentlyContinue`.
+
+## Database-enabled startup
+
+The `db` profile enables MySQL and runs Flyway migrations at startup. The default `dev` profile continues to work without a database. See [local database setup](../infra/README.md) for preparing the database and environment variables. From the project root on Windows, after the local database has been initialized, run:
+
+```powershell
+& .\infra\Use-LocalDatabase.ps1
+$env:SPRING_PROFILES_ACTIVE = 'dev,db'
+mvn -f backend/pom.xml spring-boot:run
+```
+
+Use `paper,db` for the paper profile once the required Kite credentials are configured. The migration runner is also available independently as `mvn -f backend/pom.xml flyway:migrate` with a database connection configured in the environment.
