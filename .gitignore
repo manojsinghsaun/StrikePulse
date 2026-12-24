@@ -1,0 +1,42 @@
+# Java builds and JVM artifacts
+**/target/
+**/build/
+**/.gradle/
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.local.properties
+application-local.properties
+application-local.yml
+application-local.yaml
+secrets/
+credentials.json
+tokens.json
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

@@ -28,3 +28,14 @@ The planned architecture is a modular monolith using Java 21+, Spring Boot, Post
 ## Development
 
 Work takes place on `develop`. Verified changes are promoted to `master` when directed by the owner. See [AGENTS.md](AGENTS.md) for current context, the [requirements summary](NIFTY_BankNifty_Trading_Intelligence_Project_Summary.md) for the detailed baseline, and the [100-story backlog](Trading_100_User_Stories.md) for implementation criteria.
+
+### Repository layout
+
+| Directory | Purpose |
+| --- | --- |
+| `backend/` | Java 21+ Spring Boot application |
+| `frontend/` | Optional React interface |
+| `docs/` | Technical and operational documentation |
+| `infra/` | Local environment and deployment configuration |
+
+Use story IDs in commit messages, for example `feat(TRD-002): initialize git repository`. Keep credentials in external configuration and generated build outputs outside tracked files. Never force-add secrets or generated artifacts.
