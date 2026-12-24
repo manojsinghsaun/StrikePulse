@@ -6,11 +6,13 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpStatus;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
 class StrikePulseApplicationTest {
 
     @Autowired
@@ -25,10 +27,18 @@ class StrikePulseApplicationTest {
     }
 
     @Test
+    void actuatorDoesNotExposeEnvironmentOrConfiguration() {
+        assertThat(restTemplate.getForEntity("/actuator/env", String.class).getStatusCode())
+                .isEqualTo(HttpStatus.NOT_FOUND);
+        assertThat(restTemplate.getForEntity("/actuator/configprops", String.class).getStatusCode())
+                .isEqualTo(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
     void rejectsInvalidServerPort() {
         assertThatThrownBy(() -> {
             try (var context = SpringApplication.run(StrikePulseApplication.class,
-                    "--server.port=not-a-port")) {
+                    "--spring.profiles.active=test", "--server.port=not-a-port")) {
                 // Close the context if startup unexpectedly succeeds.
             }
         }).hasStackTraceContaining("Property server.port with value 'not-a-port' is invalid");

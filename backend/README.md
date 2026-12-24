@@ -23,3 +23,22 @@ Visit `http://localhost:8080/actuator/health`. The expected response is `{"statu
 The default HTTP port is 8080. Set the `STRIKEPULSE_PORT` environment variable to a valid port to override it. Invalid port configuration prevents the application from starting.
 
 Run the automated startup and HTTP health checks with `mvn test`. Build the executable JAR with `mvn clean package`.
+
+## Profiles and credentials
+
+| Profile | Purpose | Required credentials |
+| --- | --- | --- |
+| `dev` (default) | Local backend development | None |
+| `test` | Automated tests on an ephemeral port | None |
+| `paper` | Paper-trading environment | `KITE_API_KEY`, `KITE_API_SECRET` |
+
+The paper profile reads credentials directly from process environment variables. Supply them through a secure local environment or a secret manager that injects environment variables. `OPENAI_API_KEY` is optional until AI integration is implemented. Never paste actual credentials into repository files, command history, or application logs. Credential string representations are redacted. The only enabled Actuator endpoint is health, and its details are hidden.
+
+After securely setting the required variables in the current process, select the paper profile and start the backend:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'paper'
+mvn spring-boot:run
+```
+
+Missing or blank Kite credentials cause startup to fail with the missing variable name. For normal local development, remove the profile override with `Remove-Item Env:SPRING_PROFILES_ACTIVE -ErrorAction SilentlyContinue`.
