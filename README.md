@@ -23,7 +23,7 @@ AI overrides of risk checks, fabricated market observations, guaranteed profitab
 
 ## Technology
 
-The planned architecture is a modular monolith using Java 21+, Spring Boot, PostgreSQL and Zerodha Kite Connect APIs/WebSocket. React may be used for the dashboard if needed. The OpenAI API provides advisory explanations. JUnit, Mockito and integration tests will support verification.
+The planned architecture is a modular monolith using Java 21+, Spring Boot, MySQL Community Server and Zerodha Kite Connect APIs/WebSocket. React may be used for the dashboard if needed. The OpenAI API provides advisory explanations. JUnit, Mockito and integration tests will support verification.
 
 ## Development
 

@@ -9,7 +9,7 @@ StrikePulse is a real-time Java trading decision-support system for NIFTY 50 and
 ## Requirements and decisions
 
 - Java 21+ is the owner-approved backend version and takes precedence over Java 17 references in the imported requirements.
-- Spring Boot, PostgreSQL, and a modular monolith are the proposed backend architecture. React may be used if needed for the dashboard. OpenAI API integration is planned for explanations.
+- Spring Boot, MySQL Community Server, and a modular monolith are the backend architecture. The owner selected MySQL instead of PostgreSQL referenced in the imported baseline. React may be used if needed for the dashboard. OpenAI API integration is planned for explanations.
 - Stream index and option quotes through Kite Connect. Resolve instrument tokens, expiry, and actual strike intervals dynamically.
 - Build aligned 5-minute and 15-minute candles, distinguish forming from closed candles, and calculate EMA 5 initially. Later indicators include EMA 20 and EMA 200.
 - Track ATM plus four strikes on either side, both CE and PE. Persist OI snapshots every five minutes, calculate OI and premium changes, and label selected-strike PCR accurately.
@@ -53,6 +53,7 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Java 21+ selected by the owner; React optional.
 - Repository structure includes tracked `backend/`, `frontend/`, `docs/` and `infra/` directories and `.gitignore`. Backend bootstrapped with Java 21, Spring Boot 3.5.16 and Maven. Database and broker integration are pending.
 - Local JDK: Temurin 21.0.13.1 under `%LOCALAPPDATA%\StrikePulse\jdk\jdk-21.0.13.1+2`. Existing default Java remains 17; select Java 21 in the terminal as documented in `backend/README.md` before running Maven.
+- Existing MySQL Community Server 8.0.33 and MySQL Workbench are installed. `MySQL80` service is running with automatic startup, and TCP connectivity to `127.0.0.1:3306` was verified. Database creation, authenticated access and migration setup remain pending for TRD-005.
 - Run the backend from `backend/` with `mvn spring-boot:run`. Default health URL: `http://localhost:8080/actuator/health`.
 - Profiles: `dev` is default, `test` requires no credentials, and `paper` requires environment variables `KITE_API_KEY` and `KITE_API_SECRET`. `OPENAI_API_KEY` is optional until AI integration. Credentials are redacted in string representations and sensitive Actuator endpoints are disabled. Profile instructions are in `backend/README.md`.
 - Current sprint: S01.
@@ -61,7 +62,7 @@ For each story, read its criteria and dependencies, implement and verify accepta
   - TRD-002 — Initialize Git repository (commit `7a55a86`). Clean clone verified, and 12 ignored and 6 trackable path checks passed.
   - TRD-003 — Bootstrap Spring Boot API (commit `a7da052`). `mvn clean verify`: 2 tests passed. Executable JAR returned health UP and rejected invalid port with exit code 1.
   - TRD-004 — Separate configurations and secrets (commit `93f2014`). Seven automated tests passed. Packaged paper profile health UP with dummy credentials; missing credential exited 1 with no dummy values in logs.
-- Next planned story: TRD-005 — Set up local PostgreSQL.
+- Next planned story: TRD-005 — Set up local MySQL and versioned migrations (owner-approved database change).
 - Blockers: none recorded.
 
 ## Git workflow

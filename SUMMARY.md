@@ -3,8 +3,9 @@
 - **Project:** StrikePulse
 - **Backend:** Java 21+, Spring Boot 3.5.16, Maven
 - **Frontend:** React, if needed
+- **Database:** MySQL Community Server 8.0.33 (local service running)
 - **Status:** S01 in progress (4/100 stories complete).
-- **Next story:** TRD-005 — Set up local PostgreSQL.
+- **Next story:** TRD-005 — Set up local MySQL and versioned migrations.
 
 ## Completed stories
 
