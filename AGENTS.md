@@ -58,8 +58,9 @@ For each story, read its criteria and dependencies, implement and verify accepta
 - Run the backend from `backend/` with `mvn spring-boot:run` after loading credentials (`& ..\infra\Use-LocalDatabase.ps1`). Default health URL: `http://localhost:8080/actuator/health`. All profiles require native MySQL, run Flyway on startup, and expose `components.db.status` with sensitive connection details hidden. `mvn verify` also requires database credentials for integration tests.
 - Profiles: `dev` is default; `test` uses an ephemeral HTTP port, and `paper` additionally requires environment variables `KITE_API_KEY` and `KITE_API_SECRET`. `OPENAI_API_KEY` is optional until AI integration. Credentials are redacted in string representations and sensitive Actuator endpoints are disabled. Profile instructions are in `backend/README.md`.
 - Market domain types in `com.strikepulse.domain.market` use immutable records, explicit INR/index-point prices, separate exchange and receipt times, instrument identity derived from the Kite catalog, nullable unavailable fields, and event IDs for traceability. See `docs/market-domain.md` for the official Kite field mapping.
+- Structured JSON console logging uses `TraceContext` and `MarketEventLogger` in `com.strikepulse.observability`. HTTP requests receive server-generated `X-Trace-Id` headers. Future ingestion and signal workers must propagate trace UUIDs explicitly and log input evidence IDs through the allowlisted methods. Never log raw exceptions, token-bearing callback URLs, credentials or raw broker responses. See `docs/request-correlation.md`.
 - Current sprint: S01.
-- Completed stories: 6/100.
+- Completed stories: 7/100.
   - TRD-001 — Define product scope (commit `51c58a2`). README scope review, acceptance and negative checks passed.
   - TRD-002 — Initialize Git repository (commit `7a55a86`). Clean clone verified, and 12 ignored and 6 trackable path checks passed.
   - TRD-003 — Bootstrap Spring Boot API (commit `a7da052`). `mvn clean verify`: 2 tests passed. Executable JAR returned health UP and rejected invalid port with exit code 1.
@@ -67,7 +68,8 @@ For each story, read its criteria and dependencies, implement and verify accepta
   - TRD-005 — Set up native MySQL and Flyway (commit `c418f4a`). Seven automated tests passed. Isolated native MySQL migration, transaction rollback, shutdown/restart persistence and repeat migration passed. Actual native service schema/account provisioned, Flyway V1 validated and database-enabled backend health UP. No credential leaked in startup logs.
     - Owner-directed follow-up (commit `41aebac`): require MySQL in every profile. `dev`, `test` and `paper` health each explicitly reported DB UP; missing DB credentials were rejected.
   - TRD-006 — Establish market domain model (commit `31f2d0c`). Fifteen automated tests passed (eight new domain tests). Kite index and option structures, missing fields, separate times, price units, negative quantities and immutable signal evidence verified.
-- Next planned story: TRD-007 — Introduce request correlation.
+  - TRD-007 — Introduce request correlation (commit `92dd3f3`). Eighteen automated tests passed. JSON signal-to-tick evidence correlation, HTTP trace IDs and token-safe error logging verified. Logging entry points are ready for future ingestion and signal workers.
+- Next planned story: TRD-008 — Build developer test fixtures.
 - Blockers: none recorded.
 
 ## Git workflow

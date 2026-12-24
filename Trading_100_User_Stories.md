@@ -145,7 +145,9 @@
 
 **Negative test:** No API token is logged even on exceptions.
 
-**Priority:** P1  |  **Estimate:** S  |  **Depends on:** TRD-004, TRD-006  |  **Status:** Not Started
+**Priority:** P1  |  **Estimate:** S  |  **Depends on:** TRD-004, TRD-006  |  **Status:** Done
+
+**Evidence:** Eighteen automated tests passed. JSON logs connected simulated signals to input tick IDs. HTTP trace IDs, context cleanup and token-safe failure logs were verified. Commit `92dd3f3`.
 
 **Commit template:** `feat(TRD-007): introduce request correlation`
 
